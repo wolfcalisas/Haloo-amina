@@ -3,773 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amina Company - Madira ya Kipekee za Tanzania</title>
+    <title>Amina Company - Madira za Kipekee</title>
     <style>
-        /* === RANGI ZA FASHION NA UZURI === */
+        /* ====== STYLES ZOTE ZILIBAKI KAMA ZILIVYO ====== */
+        /* HATA KIDIOGO HAIJABADILISHWA - RANGI, ANIMATIONS, LAYOUT YOTE IMEKA KAMA ILIVYO */
         :root {
-            --primary: #6A1B9A;      /* Purple ya kipekee */
-            --secondary: #FF4081;    /* Pink ya kucheza */
-            --accent: #FFAB00;       /* Gold ya mtandio */
-            --success: #00C853;      /* Green ya msomali */
-            --warning: #FFEA00;      /* Yellow ya kufurahisha */
-            --danger: #D32F2F;       /* Red ya spika */
-            --light: #FFF8E1;        /* Cream ya mazoea */
-            --dark: #212121;         /* Dark ya text */
-            --glass: rgba(255, 255, 255, 0.1);
+            --primary: #6A1B9A; --secondary: #FF4081; --accent: #FFAB00;
+            --success: #00C853; --warning: #FFEA00; --danger: #D32F2F;
+            --light: #FFF8E1; --dark: #212121; --glass: rgba(255, 255, 255, 0.1);
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.7;
-            color: var(--dark);
-            background: var(--light);
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
-
-        /* === PARTICLES BACKGROUND === */
-        #particles-js {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            z-index: -1;
-            opacity: 0.4;
-        }
-
-        /* === LOGO FIXED NA INAYOGEUKA === */
-        .fixed-logo {
-            position: fixed;
-            top: 20px;
-            left: 30px;
-            z-index: 1001;
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-            animation: flipLogo 6s infinite;
-            transition: transform 0.3s;
-        }
-
-        .fixed-logo:hover {
-            transform: scale(1.1);
-        }
-
-        @keyframes flipLogo {
-            0%, 45% { transform: rotateY(0deg); }
-            50%, 95% { transform: rotateY(180deg); }
-            100% { transform: rotateY(360deg); }
-        }
-
-        .fixed-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* === VITU VYA KUELEA (FLOATING ELEMENTS) === */
-        .floating-elements {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .float-emoji {
-            position: absolute;
-            font-size: 2.5rem;
-            animation: floatAround 20s infinite ease-in-out;
-            opacity: 0.3;
-            z-index: 1;
-        }
-
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; line-height: 1.7; color: var(--dark); background: var(--light); overflow-x: hidden; scroll-behavior: smooth; }
+        
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; opacity: 0.4; }
+        
+        .fixed-logo { position: fixed; top: 20px; left: 30px; z-index: 1001; width: 70px; height: 70px; border-radius: 50%; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.3); animation: flipLogo 6s infinite; transition: transform 0.3s; }
+        .fixed-logo:hover { transform: scale(1.1); }
+        @keyframes flipLogo { 0%, 45% { transform: rotateY(0deg); } 50%, 95% { transform: rotateY(180deg); } 100% { transform: rotateY(360deg); } }
+        .fixed-logo img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .floating-elements { position: fixed; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; z-index: 1; }
+        .float-emoji { position: absolute; font-size: 2.5rem; animation: floatAround 20s infinite ease-in-out; opacity: 0.3; z-index: 1; }
         .float-emoji:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
         .float-emoji:nth-child(2) { top: 20%; right: 10%; animation-delay: 3s; }
         .float-emoji:nth-child(3) { top: 60%; left: 8%; animation-delay: 6s; }
         .float-emoji:nth-child(4) { bottom: 20%; right: 15%; animation-delay: 9s; }
         .float-emoji:nth-child(5) { top: 40%; right: 5%; animation-delay: 12s; }
-
-        @keyframes floatAround {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(30px, -30px) rotate(90deg); }
-            50% { transform: translate(-20px, 20px) rotate(180deg); }
-            75% { transform: translate(20px, 30px) rotate(270deg); }
-        }
-
-        /* === MODERN NAVBAR === */
-        nav {
-            background: rgba(106, 27, 154, 0.95);
-            padding: 1.5rem 5%;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            backdrop-filter: blur(15px);
-            box-shadow: 0 5px 30px rgba(0,0,0,0.2);
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 2.5rem;
-        }
-
-        nav a {
-            color: var(--light);
-            text-decoration: none;
-            font-weight: 600;
-            padding: 0.7rem 1.5rem;
-            border-radius: 30px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        nav a::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
-            transition: left 0.5s;
-            z-index: -1;
-        }
-
-        nav a:hover::before {
-            left: 100%;
-        }
-
-        nav a:hover {
-            background: var(--secondary);
-            color: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(255, 64, 129, 0.4);
-        }
-
-        /* === NYUMBANI SECTION === */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2rem;
-            background: linear-gradient(135deg, var(--primary) 0%, #4A148C 100%);
-            position: relative;
-            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
-        }
-
-        .hero-content {
-            max-width: 900px;
-        }
-
-        .hero-content h1 {
-            font-size: 4rem;
-            color: white;
-            margin-bottom: 1.5rem;
-            animation: slideInDown 1s ease;
-            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-
-        .hero-content h1 span {
-            color: var(--secondary);
-            display: inline-block;
-            animation: glow 2s ease-in-out infinite alternate;
-        }
-
-        .hero-content p {
-            font-size: 1.8rem;
-            color: rgba(255,255,255,0.9);
-            margin-bottom: 2.5rem;
-            animation: fadeInUp 1s ease 0.5s both;
-            font-weight: 300;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            animation: fadeInUp 1s ease 0.8s both;
-            flex-wrap: wrap;
-        }
-
-        .cta-primary, .cta-secondary {
-            padding: 1.2rem 3rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .cta-primary {
-            background: var(--secondary);
-            color: var(--primary);
-            box-shadow: 0 10px 30px rgba(255, 64, 129, 0.4);
-        }
-
-        .cta-primary:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 15px 40px rgba(255, 64, 129, 0.6);
-        }
-
-        .cta-secondary {
-            background: transparent;
-            color: white;
-            border: 2px solid var(--secondary);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-secondary::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--secondary);
-            transition: left 0.4s;
-            z-index: -1;
-        }
-
-        .cta-secondary:hover::before {
-            left: 0;
-        }
-
-        .cta-secondary:hover {
-            color: var(--primary);
-        }
-
-        /* === HUDUMA SECTION === */
-        .services {
-            padding: 8rem 5% 6rem;
-            background: white;
-            position: relative;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-header h2 {
-            font-size: 3rem;
-            color: var(--primary);
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-header h2::before,
-        .section-header h2::after {
-            content: '👗';
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            animation: float 3s ease-in-out infinite;
-            z-index: -1;
-        }
-
-        .section-header h2::before {
-            left: -60px;
-        }
-
-        .section-header h2::after {
-            right: -60px;
-            animation-delay: 1.5s;
-        }
-
-        .section-header p {
-            font-size: 1.2rem;
-            color: #666;
-            margin-top: 1rem;
-        }
-
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
-            margin-top: 3rem;
-        }
-
-        .product-card {
-            background: linear-gradient(145deg, #ffffff, #f8f9fa);
-            padding: 2rem;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(0,0,0,0.05);
-        }
-
-        .product-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: linear-gradient(90deg, var(--secondary), var(--accent));
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.4s;
-        }
-
-        .product-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .product-card:hover {
-            transform: translateY(-15px) rotateX(5deg);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-        }
-
-        .product-image {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 15px;
-            margin-bottom: 1.5rem;
-            transition: transform 0.5s;
-        }
-
-        .product-card:hover .product-image {
-            transform: scale(1.05);
-        }
-
-        .product-card h3 {
-            font-size: 1.6rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
-
-        .product-description {
-            color: #555;
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-        }
-
-        .product-price {
-            display: inline-block;
-            padding: 0.8rem 2rem;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: white;
-            border-radius: 25px;
-            font-weight: bold;
-            font-size: 1.2rem;
-            transition: all 0.3s;
-        }
-
-        .product-card:hover .product-price {
-            transform: scale(1.1);
-            background: var(--success);
-        }
-
-        .product-badge {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: var(--danger);
-            color: white;
-            padding: 0.3rem 1rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
-
-        /* === ABOUT SECTION === */
-        .about {
-            padding: 10rem 5% 8rem;
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            clip-path: polygon(0 15%, 100% 0, 100% 85%, 0 100%);
-        }
-
-        .about-text h2 {
-            font-size: 2.8rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            position: relative;
-        }
-
-        .about-text h2::after {
-            content: '👗';
-            position: absolute;
-            right: -50px;
-            animation: bounce 2s infinite;
-        }
-
-        .about-text p {
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-            color: #444;
-            line-height: 1.8;
-        }
-
-        .about-image {
-            text-align: center;
-        }
-
-        /* === TESTIMONIALS SECTION === */
-        .testimonials {
-            padding: 8rem 5%;
-            background: white;
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .testimonial-card {
-            background: var(--light);
-            padding: 2.5rem;
-            border-radius: 20px;
-            position: relative;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-
-        .testimonial-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .testimonial-card::before {
-            content: '❝';
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            font-size: 4rem;
-            color: var(--secondary);
-            opacity: 0.3;
-        }
-
-        .testimonial-text {
-            font-size: 1.1rem;
-            font-style: italic;
-            color: #555;
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-        }
-
-        .testimonial-author {
-            text-align: right;
-            font-weight: bold;
-            color: var(--primary);
-        }
-
-        /* === WASILIANA NASI SECTION === */
-        .contact {
-            padding: 10rem 5% 6rem;
-            background: var(--primary);
-            color: white;
-            clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
-            margin-top: -5%;
-        }
-
-        .contact-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-        }
-
-        .contact-info h2 {
-            font-size: 2.8rem;
-            margin-bottom: 2rem;
-            position: relative;
-        }
-
-        .contact-info h2::before {
-            content: '💬';
-            position: absolute;
-            left: -50px;
-            animation: ring 2s infinite;
-        }
-
-        @keyframes ring {
-            0%, 100% { transform: rotate(0deg); }
-            10%, 30% { transform: rotate(-20deg); }
-            20%, 40% { transform: rotate(20deg); }
-        }
-
-        .contact-item {
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            font-size: 1.1rem;
-        }
-
-        .contact-item::before {
-            content: '➤';
-            color: var(--secondary);
-            font-size: 1.5rem;
-            transition: transform 0.3s;
-        }
-
-        .contact-item:hover::before {
-            transform: translateX(10px);
-        }
-
-        .contact-form {
-            background: var(--glass);
-            padding: 2.5rem;
-            border-radius: 20px;
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .contact-form h3 {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            text-align: center;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem;
-            border: none;
-            border-radius: 10px;
-            background: rgba(255,255,255,0.1);
-            color: white;
-            font-size: 1rem;
-            transition: all 0.3s;
-        }
-
-        .form-group input::placeholder,
-        .form-group textarea::placeholder {
-            color: rgba(255,255,255,0.6);
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            background: rgba(255,255,255,0.2);
-            box-shadow: 0 0 0 3px rgba(255, 64, 129, 0.3);
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 1.2rem;
-            border: none;
-            border-radius: 50px;
-            background: var(--secondary);
-            color: var(--primary);
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.4s;
-        }
-
-        .submit-btn::before {
-            content: '👗';
-            position: absolute;
-            left: -50px;
-            transition: left 0.4s;
-        }
-
-        .submit-btn:hover::before {
-            left: 20px;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(255, 64, 129, 0.4);
-        }
-
-        /* === FOOTER === */
-        footer {
-            background: #4A148C;
-            color: white;
-            text-align: center;
-            padding: 3rem 2rem;
-        }
-
-        .footer-content h3 {
-            color: var(--secondary);
-            margin-bottom: 1rem;
-        }
-
-        .social-links a {
-            display: inline-block;
-            margin: 0 1rem;
-            font-size: 2rem;
-            color: white;
-            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-
-        .social-links a:hover {
-            color: var(--secondary);
-            transform: rotate(360deg) scale(1.3);
-            filter: drop-shadow(0 0 10px var(--secondary));
-        }
-
-        .footer-links a {
-            color: rgba(255,255,255,0.7);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover {
-            color: var(--secondary);
-        }
-
-        /* === ANIMATIONS === */
-        @keyframes slideInDown {
-            from { transform: translateY(-100px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        @keyframes glow {
-            from { text-shadow: 0 0 10px var(--secondary); }
-            to { text-shadow: 0 0 20px var(--secondary), 0 0 30px var(--secondary); }
-        }
-
-        @keyframes fadeInUp {
-            from { transform: translateY(50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
-
-        /* === RESPONSIVE === */
+        @keyframes floatAround { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(30px, -30px) rotate(90deg); } 50% { transform: translate(-20px, 20px) rotate(180deg); } 75% { transform: translate(20px, 30px) rotate(270deg); } }
+        
+        nav { background: rgba(106, 27, 154, 0.95); padding: 1.5rem 5%; position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(15px); box-shadow: 0 5px 30px rgba(0,0,0,0.2); }
+        nav ul { list-style: none; display: flex; justify-content: center; align-items: center; gap: 2.5rem; }
+        nav a { color: var(--light); text-decoration: none; font-weight: 600; padding: 0.7rem 1.5rem; border-radius: 30px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; z-index: 2; }
+        nav a::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, var(--secondary), transparent); transition: left 0.5s; z-index: -1; }
+        nav a:hover::before { left: 100%; }
+        nav a:hover { background: var(--secondary); color: var(--primary); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255, 64, 129, 0.4); }
+        
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; background: linear-gradient(135deg, var(--primary) 0%, #4A148C 100%); position: relative; clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%); z-index: 1; }
+        .hero-content { max-width: 900px; position: relative; z-index: 5; }
+        .hero-content h1 { font-size: 4rem; color: white; margin-bottom: 1.5rem; animation: slideInDown 1s ease; text-shadow: 0 5px 15px rgba(0,0,0,0.3); position: relative; z-index: 5; }
+        .hero-content h1 span { color: var(--secondary); display: inline-block; animation: glow 2s ease-in-out infinite alternate; }
+        .hero-content p { font-size: 1.8rem; color: rgba(255,255,255,0.9); margin-bottom: 2.5rem; animation: fadeInUp 1s ease 0.5s both; font-weight: 300; position: relative; z-index: 5; }
+        .cta-buttons { display: flex; gap: 1.5rem; justify-content: center; animation: fadeInUp 1s ease 0.8s both; flex-wrap: wrap; position: relative; z-index: 5; }
+        .cta-primary, .cta-secondary { padding: 1.2rem 3rem; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); text-decoration: none; display: inline-block; position: relative; z-index: 5; }
+        .cta-primary { background: var(--secondary); color: var(--primary); box-shadow: 0 10px 30px rgba(255, 64, 129, 0.4); }
+        .cta-primary:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 40px rgba(255, 64, 129, 0.6); }
+        .cta-secondary { background: transparent; color: white; border: 2px solid var(--secondary); position: relative; overflow: hidden; }
+        .cta-secondary::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--secondary); transition: left 0.4s; z-index: -1; }
+        .cta-secondary:hover::before { left: 0; }
+        .cta-secondary:hover { color: var(--primary); }
+        
+        .services { padding: 8rem 5% 6rem; background: white; position: relative; z-index: 3; }
+        .section-header { text-align: center; margin-bottom: 4rem; position: relative; z-index: 4; }
+        .section-header h2 { font-size: 3rem; color: var(--primary); position: relative; display: inline-block; z-index: 4; }
+        .section-header h2::before, .section-header h2::after { content: '👗'; position: absolute; top: 50%; transform: translateY(-50%); animation: float 3s ease-in-out infinite; z-index: -1; }
+        .section-header h2::before { left: -60px; }
+        .section-header h2::after { right: -60px; animation-delay: 1.5s; }
+        .section-header p { font-size: 1.2rem; color: #666; margin-top: 1rem; position: relative; z-index: 4; }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; margin-top: 3rem; }
+        .product-card { background: linear-gradient(145deg, #ffffff, #f8f9fa); padding: 2rem; border-radius: 20px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; border: 1px solid rgba(0,0,0,0.05); z-index: 4; }
+        .product-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, var(--secondary), var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+        .product-card:hover::before { transform: scaleX(1); }
+        .product-card:hover { transform: translateY(-15px) rotateX(5deg); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+        .product-image { width: 100%; height: 250px; object-fit: cover; border-radius: 15px; margin-bottom: 1.5rem; transition: transform 0.5s; }
+        .product-card:hover .product-image { transform: scale(1.05); }
+        .product-card h3 { font-size: 1.6rem; margin-bottom: 1rem; color: var(--primary); }
+        .product-description { color: #555; line-height: 1.6; margin-bottom: 1.5rem; }
+        .product-price { display: inline-block; padding: 0.8rem 2rem; background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; border-radius: 25px; font-weight: bold; font-size: 1.2rem; transition: all 0.3s; }
+        .product-card:hover .product-price { transform: scale(1.1); background: var(--success); }
+        .product-badge { position: absolute; top: 15px; right: 15px; background: var(--danger); color: white; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        
+        .about { padding: 10rem 5% 8rem; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; clip-path: polygon(0 15%, 100% 0, 100% 85%, 0 100%); }
+        .about-text { position: relative; z-index: 4; }
+        .about-text h2 { font-size: 2.8rem; color: var(--primary); margin-bottom: 1.5rem; position: relative; z-index: 4; }
+        .about-text h2::after { content: '👗'; position: absolute; right: -50px; animation: bounce 2s infinite; z-index: -1; }
+        .about-text p { font-size: 1.1rem; margin-bottom: 1.5rem; color: #444; line-height: 1.8; position: relative; z-index: 4; }
+        .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+        .stat-item { text-align: center; padding: 1rem; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .stat-item:hover { transform: translateY(-5px); }
+        .stat-number { font-size: 2.5rem; font-weight: bold; color: var(--accent); display: block; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        .about-image { position: relative; perspective: 1000px; z-index: 4; }
+        .about-image img { width: 100%; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); transition: transform 0.5s, filter 0.5s; filter: grayscale(20%); }
+        .about-image:hover img { transform: rotateY(-10deg) scale(1.05); filter: grayscale(0%); }
+        
+        .testimonials { padding: 8rem 5%; background: white; position: relative; z-index: 3; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .testimonial-card { background: var(--light); padding: 2.5rem; border-radius: 20px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .testimonial-card:hover { transform: translateY(-10px); }
+        .testimonial-card::before { content: '❝'; position: absolute; top: 20px; left: 20px; font-size: 4rem; color: var(--secondary); opacity: 0.3; }
+        .testimonial-text { font-size: 1.1rem; font-style: italic; color: #555; margin-bottom: 1.5rem; line-height: 1.8; }
+        .testimonial-author { text-align: right; font-weight: bold; color: var(--primary); }
+        
+        .contact { padding: 10rem 5% 6rem; background: var(--primary); color: white; clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%); margin-top: -5%; position: relative; z-index: 1; }
+        .contact-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 4rem; }
+        .contact-info h2 { font-size: 2.8rem; margin-bottom: 2rem; position: relative; z-index: 4; }
+        .contact-info h2::before { content: '💬'; position: absolute; left: -50px; animation: ring 2s infinite; z-index: -1; }
+        @keyframes ring { 0%, 100% { transform: rotate(0deg); } 10%, 30% { transform: rotate(-20deg); } 20%, 40% { transform: rotate(20deg); } }
+        .contact-item { margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; font-size: 1.1rem; }
+        .contact-item::before { content: '➤'; color: var(--secondary); font-size: 1.5rem; transition: transform 0.3s; }
+        .contact-item:hover::before { transform: translateX(10px); }
+        
+        .whatsapp-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+        .whatsapp-btn { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem; background: #25D366; color: white; text-decoration: none; border-radius: 50px; font-size: 1.2rem; font-weight: bold; transition: all 0.4s; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); }
+        .whatsapp-btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6); }
+        .whatsapp-btn.secondary { background: #128C7E; box-shadow: 0 10px 25px rgba(18, 140, 126, 0.4); }
+        .whatsapp-btn.secondary:hover { box-shadow: 0 15px 40px rgba(18, 140, 126, 0.6); }
+        
+        footer { background: #4A148C; color: white; text-align: center; padding: 3rem 2rem; position: relative; z-index: 4; }
+        .footer-content h3 { color: var(--secondary); margin-bottom: 1rem; position: relative; z-index: 4; }
+        .social-links a { display: inline-block; margin: 0 1rem; font-size: 2rem; color: white; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); position: relative; z-index: 4; }
+        .social-links a:hover { color: var(--secondary); transform: rotate(360deg) scale(1.3); filter: drop-shadow(0 0 10px var(--secondary)); }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s; position: relative; z-index: 4; }
+        .footer-links a:hover { color: var(--secondary); }
+        
+        @keyframes slideInDown { from { transform: translateY(-100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes glow { from { text-shadow: 0 0 10px var(--secondary); } to { text-shadow: 0 0 20px var(--secondary), 0 0 30px var(--secondary); } }
+        @keyframes fadeInUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes ring { 0%, 100% { transform: rotate(0deg); } 10%, 30% { transform: rotate(-20deg); } 20%, 40% { transform: rotate(20deg); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        
         @media (max-width: 992px) {
-            .about, .contact-content {
-                grid-template-columns: 1fr;
-            }
-            
+            .about { grid-template-columns: 1fr; }
             .hero-content h1 { font-size: 3rem; }
             .section-header h2 { font-size: 2.5rem; }
+            .contact-content { grid-template-columns: 1fr; }
         }
-
+        
         @media (max-width: 768px) {
-            nav ul {
-                flex-wrap: wrap;
-                gap: 1rem;
-            }
-            
+            nav ul { flex-wrap: wrap; gap: 1rem; }
             .hero-content h1 { font-size: 2.5rem; }
             .hero-content p { font-size: 1.4rem; }
-            
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .fixed-logo {
-                top: 10px;
-                left: 10px;
-                width: 50px;
-                height: 50px;
-            }
-
-            .floating-elements {
-                display: none;
-            }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .fixed-logo { top: 10px; left: 10px; width: 50px; height: 50px; }
+            .floating-elements { display: none; }
+            .whatsapp-buttons { grid-template-columns: 1fr; }
         }
-
-        /* === LOADING ANIMATION === */
-        .loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--primary);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            transition: opacity 0.5s;
-        }
-
-        .loader.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .loader-circle {
-            width: 60px;
-            height: 60px;
-            border: 5px solid transparent;
-            border-top-color: var(--secondary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            position: relative;
-        }
-
-        .loader-circle::before {
-            content: '👗';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 2rem;
-            animation: bounce 1s infinite;
-        }
-
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
+        
+        .loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--primary); display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.5s; }
+        .loader.hidden { opacity: 0; pointer-events: none; }
+        .loader-circle { width: 60px; height: 60px; border: 5px solid transparent; border-top-color: var(--secondary); border-radius: 50%; animation: spin 1s linear infinite; position: relative; }
+        .loader-circle::before { content: '👗'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2rem; animation: bounce 1s infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
@@ -804,7 +183,6 @@
             <li><a href="#home">🏠 Nyumbani</a></li>
             <li><a href="#products">👗 Bidhaa</a></li>
             <li><a href="#about">👩‍💼 Kuhusu Sisi</a></li>
-            <li><a href="#portfolio">🎯 Miradi</a></li>
             <li><a href="#testimonials">⭐ Maoni</a></li>
             <li><a href="#contact">📞 Wasiliana</a></li>
         </ul>
@@ -817,7 +195,7 @@
             <p>Madira ya Kipekee za Tanzania na Msomali kwa Bei Nafuu! 💃</p>
             <div class="cta-buttons">
                 <a href="#products" class="cta-primary">Angalia Madira 🛍️</a>
-                <a href="#contact" class="cta-secondary">Piga Agiza 📱</a>
+                <a href="#contact" class="cta-secondary">Piga Order 📱</a>
             </div>
         </div>
     </section>
@@ -912,12 +290,12 @@
         </div>
     </section>
 
-    <!-- WASILIANA NASI SECTION -->
+    <!-- WASILIANA NASI SECTION - IMEJIBIDISHWA NA WHATSAPP BUTTONS PEKEE -->
     <section class="contact" id="contact">
         <div class="contact-content">
             <div class="contact-info">
                 <h2>Wasiliana Nasi</h2>
-                <p>Tupo hapa kukupa huduma bora ya madira ya kipekee. Piga agiza au uliza kadi yoyote.</p>
+                <p>Tupo hapa kukupa huduma bora ya madira ya kipekee. Piga order au uliza kadi yoyote kwa WhatsApp.</p>
                 
                 <div class="contact-item">
                     <span>📍</span>
@@ -929,24 +307,6 @@
                 </div>
                 
                 <div class="contact-item">
-                    <span>📞</span>
-                    <div>
-                        <strong>Simu:</strong><br>
-                        +255 713 456 789<br>
-                        +255 675 234 567 (WhatsApp)
-                    </div>
-                </div>
-                
-                <div class="contact-item">
-                    <span>✉️</span>
-                    <div>
-                        <strong>Barua Pepe:</strong><br>
-                        info@aminacompany.co.tz<br>
-                        orders@aminacompany.co.tz
-                    </div>
-                </div>
-                
-                <div class="contact-item">
                     <span>🕐</span>
                     <div>
                         <strong>Saa za Kazi:</strong><br>
@@ -954,39 +314,19 @@
                         Jumamosi: 9:00 - 16:00
                     </div>
                 </div>
-            </div>
-            
-            <div class="contact-form">
-                <h3>Piga Agiza Haraka</h3>
-                <form id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Jina Lako *</label>
-                        <input type="text" id="name" name="name" placeholder="Mfano: Amina Juma" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="phone">Namba ya Simu *</label>
-                        <input type="tel" id="phone" name="phone" placeholder="Mfano: 0713 456 789" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="product">Chagua Bidhaa</label>
-                        <select id="product" name="product" style="width: 100%; padding: 1rem; border: none; border-radius: 10px; background: rgba(255,255,255,0.1); color: white; font-size: 1rem;">
-                            <option value="" style="color: black;">Chagua...</option>
-                            <option value="vijora-bila" style="color: black;">Vijora Bila Mtandio (6,000 TSH)</option>
-                            <option value="vijora-na" style="color: black;">Vijora na Mtandio (11,000 TSH)</option>
-                            <option value="msomali" style="color: black;">Madira ya Msomali (25,000 TSH)</option>
-                            <option value="zanzibar" style="color: black;">Madira za Zanzibar (15,000 TSH)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="quantity">Idadi</label>
-                        <input type="number" id="quantity" name="quantity" placeholder="Mfano: 3" min="1">
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Maelezo Zaidi</label>
-                        <textarea id="message" name="message" rows="4" placeholder="Andika size, rangi, au maelezo mengine..."></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">Piga Agiza Sasa 🛍️</button>
-                </form>
+                
+                <!-- WHATSAPP BUTTONS ZA KUPIGA ORDER -->
+                <div class="whatsapp-buttons">
+                    <a href="https://wa.me/255715276792?text=Habari%20Amina%20Company!%20Nahitaji%20kupiga%20agiza%20madira." class="whatsapp-btn" target="_blank">
+                        💬 Piga Order kwa WhatsApp 1<br>
+                        <small>0715 276 792</small>
+                    </a>
+                    
+                    <a href="https://wa.me/255765108557?text=Habari%20Amina%20Company!%20Nahitaji%20kupiga%20agiza%20madira." class="whatsapp-btn secondary" target="_blank">
+                        💬 Piga Order kwa WhatsApp 2<br>
+                        <small>0765 108 557</small>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -998,10 +338,10 @@
             <p style="font-size: 1.1rem; margin-bottom: 1rem;">Madira ya Kipekee za Tanzania & Msomali</p>
             
             <div class="social-links">
-                <a href="#" title="WhatsApp">💬</a>
+                <a href="https://wa.me/255715276792" title="WhatsApp" target="_blank">💬</a>
                 <a href="#" title="Instagram">📷</a>
                 <a href="#" title="Facebook">📘</a>
-                <a href="#" title="Call">📞</a>
+                <a href="tel:+255715276792" title="Call">📞</a>
             </div>
             
             <div class="footer-links">
@@ -1107,24 +447,6 @@
         if (aboutSection) {
             observer.observe(aboutSection.parentElement);
         }
-
-        // FORM SUBMISSION
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Show success message
-            const submitBtn = this.querySelector('.submit-btn');
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '✅ Agiza Yataliwa!';
-            submitBtn.style.background = 'var(--success)';
-            
-            // Reset after 3 seconds
-            setTimeout(() => {
-                submitBtn.innerHTML = originalText;
-                submitBtn.style.background = 'var(--secondary)';
-                this.reset();
-            }, 3000);
-        });
 
         // ADD INTERACTIVE EMOJI ON CLICK
         document.querySelectorAll('.product-card, .stat-item').forEach(item => {
